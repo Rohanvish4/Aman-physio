@@ -18,7 +18,7 @@ const conditions = [
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
-export default function HomeBookingForm() {
+export default function HomeBookingForm({ compact = false }: { compact?: boolean }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -129,6 +129,7 @@ export default function HomeBookingForm() {
         </div>
       </div>
 
+      {!compact && (
       <div className="mt-4">
         <label htmlFor="home-booking-address" className="block text-sm font-medium text-text mb-1.5">
           Home visit address <span className="text-text-light font-normal text-xs">(optional)</span>
@@ -144,6 +145,7 @@ export default function HomeBookingForm() {
           className="input-field resize-none"
         />
       </div>
+      )}
 
       <p className="mt-4 text-xs leading-relaxed text-text-light">By submitting, you request a call from Urmila PhysioCare. Your details are used to handle your appointment enquiry. Please do not include medical records or other unnecessary sensitive information.</p>
       <button
