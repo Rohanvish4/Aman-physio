@@ -106,10 +106,13 @@ async function sendBookingNotification({
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+    }
     const { name, phone, address, condition, message } = body;
-
-    // Validate required fields
-    if (!name || !phone || !condition) {
+    const validText = (value: unknown, max: number): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+    const validOptional = (value: unknown, max: number) => value === undefined || value === null || (typeof value === 'string' && value.length <= max);
+    if (!validText(name, 100) || typeof phone !== 'string' || !/^[0-9]{10}$/.test(phone) || !validText(condition, 100) || !validOptional(address, 500) || !validOptional(message, 1000)) {
       return NextResponse.json(
         { error: 'Name, phone, and condition are required.' },
         { status: 400 }
@@ -132,20 +135,20 @@ export async function POST(request: NextRequest) {
 
     const resultText = await response.text();
     
-    if (resultText === 'Success' || response.ok) {
+    if (response.ok && resultText.trim() === 'Success') {
         try {
           await sendBookingNotification({ name, phone, address, condition, message });
-        } catch (error) {
-          // Keep the booking successful if the optional notification provider is unavailable.
-          console.error('Booking email notification error:', error);
+        } catch {
+          // Booking is already saved; do not log patient or provider details.
+          console.error('Booking email notification failed.');
         }
         return NextResponse.json({ success: true });
     } else {
-        console.error('Google Sheets Script Error:', resultText);
+        console.error('Booking storage did not confirm success.');
         throw new Error('Google Sheets submission failed');
     }
-  } catch (error) {
-    console.error('Booking form error:', error);
+  } catch {
+    console.error('Booking form processing failed.');
     return NextResponse.json(
       { error: 'Failed to process booking request.' },
       { status: 500 }

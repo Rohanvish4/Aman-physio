@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Link from 'next/link';
-import { trackLead } from '../lib/analytics';
 
 const conditions = [
   'Back Pain',
@@ -52,10 +51,6 @@ export default function Booking() {
       if (res.ok) {
         setStatus('success');
         setFormData({ name: '', phone: '', address: '', condition: '', message: '' });
-        trackLead('website_form', {
-          form_name: 'booking_page',
-          condition: formData.condition,
-        });
       } else {
         setStatus('error');
       }
@@ -64,7 +59,7 @@ export default function Booking() {
     }
   };
 
-  const whatsappText = `Hi, I'd like to book a home physiotherapy appointment in Gorakhpur.\n\nName: ${formData.name || '—'}\nPhone: ${formData.phone || '—'}\nCondition: ${formData.condition || '—'}\nAddress: ${formData.address || '—'}`;
+  const whatsappText = 'Hello Urmila PhysioCare, I would like to discuss a home physiotherapy appointment in Gorakhpur.';
   const whatsappLink = `https://wa.me/918948451008?text=${encodeURIComponent(whatsappText)}`;
 
   return (
@@ -79,7 +74,7 @@ export default function Booking() {
             Book a home appointment
           </h1>
           <p className="text-lg text-text-light max-w-xl leading-relaxed">
-            Fill in your details and we&apos;ll call you within 2 hours to confirm your session in Gorakhpur.
+            Request a callback to discuss your requirements, availability and consultation charges before confirming a home visit in Gorakhpur.
           </p>
         </div>
       </section>
@@ -114,6 +109,7 @@ export default function Booking() {
               </a>
 
               <form onSubmit={handleSubmit} className="space-y-5">
+                  <p className="mb-4 text-sm leading-relaxed text-text-light">Your details are used to handle your appointment enquiry. Please avoid sharing medical records or unnecessary sensitive information. You can also call us directly.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="booking-name" className="block text-sm font-medium text-text mb-1.5">

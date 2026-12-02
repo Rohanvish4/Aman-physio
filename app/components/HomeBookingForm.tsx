@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { trackLead } from '../lib/analytics';
 
 const conditions = [
   'Back Pain',
@@ -50,13 +49,8 @@ export default function HomeBookingForm() {
         return;
       }
 
-      const submittedCondition = formData.condition;
       setFormData({ name: '', phone: '', condition: '', address: '' });
       setStatus('success');
-      trackLead('website_form', {
-        form_name: 'homepage_booking',
-        condition: submittedCondition,
-      });
     } catch {
       setStatus('error');
     }
@@ -147,6 +141,7 @@ export default function HomeBookingForm() {
         />
       </div>
 
+      <p className="mt-4 text-xs leading-relaxed text-text-light">By submitting, you request a call from Urmila PhysioCare. Your details are used to handle your appointment enquiry. Please do not include medical records or other unnecessary sensitive information.</p>
       <button
         type="submit"
         disabled={status === 'submitting'}
@@ -157,7 +152,7 @@ export default function HomeBookingForm() {
 
       {status === 'success' && (
         <p role="status" aria-live="polite" className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">
-          Thanks! We&apos;ll call you within 2 hours to confirm your home visit.
+          Thanks! We&apos;ll contact you during working hours to discuss availability and confirm your home visit.
         </p>
       )}
       {status === 'error' && (
