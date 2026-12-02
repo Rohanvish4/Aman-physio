@@ -22,4 +22,4 @@ Attribution is approximate: source labels can be spoofed or lost through navigat
 
 ## Verification
 
-Run npm run test:campaign (Node 22.6+ with type stripping, or the project's Node 24 environment), npm run lint, npm run build. These tests cover label parsing and event data minimization, not the live webhook.
+Run npm test (Node 22.6+ with type stripping, or the project's Node 24 environment), npm run lint, npm run build. These tests cover label parsing and event data minimization, not the live webhook.
