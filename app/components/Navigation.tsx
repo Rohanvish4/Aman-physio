@@ -12,19 +12,20 @@ const navLinks = [
 ];
 
 export default function Navigation() {
+  const pathname = usePathname();
+  return <NavigationContent key={pathname} pathname={pathname} />;
+}
+
+function NavigationContent({ pathname }: { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (isOpen) {
