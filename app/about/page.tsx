@@ -5,18 +5,10 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Dr. Aman Mishra — Best Physiotherapist in Gorakhpur',
-  description: 'Meet Dr. Aman Mishra (BPT), the best physiotherapist in Gorakhpur. Urmila PhysioCare founder with 3+ years of clinical experience in home physiotherapy, pain management, stroke rehabilitation, and post-surgical recovery.',
-  keywords: [
-    "best physiotherapist gorakhpur",
-    "Dr Aman Mishra physiotherapist",
-    "Dr Aman Mishra BPT gorakhpur",
-    "physiotherapy doctor gorakhpur",
-    "home physiotherapist gorakhpur",
-    "physicare doctor gorakhpur",
-    "Urmila PhysioCare doctor",
-  ],
+  title: 'Dr. Aman Mishra (BPT) | Home Physiotherapist in Gorakhpur',
+  description: 'Meet Dr. Aman Mishra (BPT), a home physiotherapist in Gorakhpur. Urmila PhysioCare founder with 3+ years of clinical experience in home physiotherapy, pain management, stroke rehabilitation, and post-surgical recovery.',
   alternates: { canonical: 'https://urmilaphysiocare.com/about' },
+  openGraph: { title: 'Meet Dr. Aman Mishra (BPT) | Urmila PhysioCare', description: 'Learn about the physiotherapist providing home visits in Gorakhpur.', url: 'https://urmilaphysiocare.com/about' },
 };
 
 const specializations = [

@@ -6,8 +6,8 @@ import Footer from './components/Footer';
 import HomeBookingForm from './components/HomeBookingForm';
 
 export const metadata: Metadata = {
-  title: 'Physiotherapy in Gorakhpur',
-  description: 'Best physiotherapy at home in Gorakhpur for back pain, neck pain, stroke rehabilitation, joint pain and post-surgical recovery by Dr. Aman Mishra (BPT).',
+  title: { absolute: 'Home Physiotherapy in Gorakhpur | Urmila PhysioCare' },
+  description: 'Professional physiotherapy at home in Gorakhpur for back pain, neck pain, stroke rehabilitation, joint pain and post-surgical recovery by Dr. Aman Mishra (BPT).',
   alternates: { canonical: 'https://urmilaphysiocare.com/' },
   openGraph: {
     title: 'Physiotherapy in Gorakhpur | Home Physiotherapy by Dr. Aman Mishra',
@@ -54,8 +54,8 @@ const features = [
     ),
   },
   {
-    title: 'Faster Recovery',
-    desc: 'Evidence-based, personalized treatment plans tailored to your condition — so you get back to normal life sooner.',
+    title: 'Personalized Rehabilitation',
+    desc: 'Evidence-based, personalized treatment plans tailored to your condition to support your rehabilitation goals.',
     icon: (
       <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.7" viewBox="0 0 24 24" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h3.1l2.15-5.2 4.1 10.4 2.45-6.2H21" />
@@ -184,13 +184,14 @@ export default function Home() {
                 Home Physiotherapy · Gorakhpur
               </div>
               <h1 className="text-[2.15rem] sm:text-[2.4rem] md:text-5xl lg:text-[3.2rem] font-bold mb-4 sm:mb-5 leading-[1.12] text-text tracking-tight text-balance">
-                Expert physiotherapy,{' '}
-                <span className="text-primary">at your doorstep</span>
+                Physiotherapy at home{' '}
+                <span className="text-primary">in Gorakhpur</span>
               </h1>
               <p className="text-[15px] sm:text-lg text-text-light mb-6 sm:mb-8 leading-relaxed">
-                Dr. Aman Mishra (BPT) provides clinical-grade pain relief, rehabilitation, and recovery — all from the comfort of your home in Gorakhpur.
+                Dr. Aman Mishra (BPT) provides assessment-led physiotherapy and rehabilitation at your home in Gorakhpur.
               </p>
 
+              <p lang="hi" className="mb-4 text-base font-medium text-text">गोरखपुर में फिजियोथेरेपी, आपके घर पर।</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <a href={`tel:${PHONE}`} className="btn-primary px-7 py-3.5 text-base">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,6 +207,7 @@ export default function Home() {
                 </a>
               </div>
 
+              <p className="mt-3 text-sm text-text-light">Call to discuss your requirements, home visit availability and consultation charges.</p>
               <div className="mt-7 sm:mt-9 grid grid-cols-1 gap-2 text-left max-w-xs mx-auto sm:flex sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start sm:text-sm sm:gap-5 text-text-light">
                 {['Home visits across Gorakhpur', 'BPT certified', '500+ patients treated'].map((t) => (
                   <span key={t} className="flex items-center gap-1.5">

@@ -6,13 +6,8 @@ import Footer from "../components/Footer";
 export const metadata: Metadata = {
   title: "Physiotherapy at Home in Gorakhpur",
   description: "Physiotherapy at home in Gorakhpur for back pain, stroke rehabilitation, knee pain, sports injuries and post-surgical recovery. Call Dr. Aman Mishra.",
-  keywords: [
-    "physiotherapy at home in Gorakhpur",
-    "physiotherapist in Gorakhpur",
-    "home physiotherapy Gorakhpur",
-    "physiotherapy near me Gorakhpur",
-  ],
   alternates: { canonical: "https://urmilaphysiocare.com/gorakhpur" },
+  openGraph: { title: "Home Physiotherapy Service Areas in Gorakhpur", description: "Check local home visit coverage and contact Urmila PhysioCare.", url: "https://urmilaphysiocare.com/gorakhpur" },
 };
 
 const areas = [
@@ -47,7 +42,7 @@ export default function GorakhpurPage() {
     description: "Home physiotherapy services delivered across Gorakhpur by Dr. Aman Mishra.",
     url: "https://urmilaphysiocare.com/gorakhpur",
     provider: {
-      "@type": "Physician",
+      "@type": "Person",
       name: "Dr. Aman Mishra",
       worksFor: {
         "@type": "MedicalBusiness",
@@ -83,6 +78,7 @@ export default function GorakhpurPage() {
           <p className="text-lg text-text-light max-w-3xl leading-relaxed">
             Get personalized physiotherapy at home across Gorakhpur with assessment, hands-on treatment and guided rehabilitation by Dr. Aman Mishra (BPT).
           </p>
+          <p lang="hi" className="mt-4 text-base text-text">होम विजिट और परामर्श शुल्क की जानकारी के लिए फोन करें।</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link href="/booking" className="btn-primary px-7 py-3.5">Book a Home Visit</Link>
             <a href="tel:+918948451008" className="btn-secondary px-7 py-3.5">Call +91 89484 51008</a>

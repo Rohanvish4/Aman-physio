@@ -2,7 +2,9 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Book an Appointment',
-  description: 'Book your home physiotherapy session with Dr. Aman Mishra. Get expert pain relief and rehabilitation at your doorstep.',
+  description: 'Request a home physiotherapy visit in Gorakhpur with Dr. Aman Mishra (BPT). Call to discuss availability and consultation charges.',
+  alternates: { canonical: 'https://urmilaphysiocare.com/booking' },
+  openGraph: { title: 'Book Home Physiotherapy in Gorakhpur', description: 'Request a home visit or call Urmila PhysioCare to discuss availability.', url: 'https://urmilaphysiocare.com/booking' },
 };
 
 export default function BookingLayout({
