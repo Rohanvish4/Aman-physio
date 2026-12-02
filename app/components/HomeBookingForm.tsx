@@ -58,8 +58,8 @@ export default function HomeBookingForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
-      <h3 className="text-xl font-bold text-text mb-1">Request a callback</h3>
-      <p className="text-sm text-text-light mb-5">We confirm your home visit by phone. Required fields are marked below.</p>
+      <h3 className="text-xl font-bold text-text mb-1">Book a free phone consultation</h3>
+      <p className="text-sm text-text-light mb-5">Request a free initial call. Home visit charges and availability are confirmed separately by phone.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="home-booking-name" className="block text-sm font-medium text-text mb-1.5">
@@ -151,12 +151,12 @@ export default function HomeBookingForm() {
         disabled={status === 'submitting'}
         className="btn-primary w-full mt-5 py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {status === 'submitting' ? 'Sending request...' : 'Request a callback'}
+        {status === 'submitting' ? 'Sending request...' : 'Request my free call'}
       </button>
 
       {status === 'success' && (
         <p role="status" aria-live="polite" className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">
-          Thanks! We&apos;ll contact you during working hours to discuss availability and confirm your home visit.
+          Thanks! Your free phone consultation request has been received. We&apos;ll contact you during working hours.
         </p>
       )}
       {status === 'error' && (
