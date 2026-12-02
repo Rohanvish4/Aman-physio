@@ -49,9 +49,9 @@ function NavigationContent({ pathname }: { pathname: string }) {
   return (
     <nav className={`sticky top-0 z-50 bg-white transition-shadow duration-200 ${scrolled ? 'shadow-sm' : 'border-b border-slate-100'}`}>
       <div className="container-custom">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-14 md:h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label="Urmila PhysioCare Home">
+          <Link href="/" className="flex items-center gap-2 min-w-0" aria-label="Urmila PhysioCare Home">
             <div className="relative w-9 h-9 shrink-0">
               <Image
                 src="/images/urmila_physiocare_logo.jpeg"
@@ -61,8 +61,8 @@ function NavigationContent({ pathname }: { pathname: string }) {
                 className="object-contain rounded-lg"
               />
             </div>
-            <div className="leading-tight">
-              <span className="font-bold text-text text-[14px] block tracking-tight">Urmila PhysioCare</span>
+            <div className="leading-tight min-w-0">
+              <span className="font-bold text-text text-[13px] sm:text-sm block tracking-tight">Urmila PhysioCare</span>
               <span className="text-[10px] text-text-light tracking-wide">Gorakhpur</span>
             </div>
           </Link>
@@ -103,16 +103,7 @@ function NavigationContent({ pathname }: { pathname: string }) {
           </div>
 
           {/* Mobile: phone + menu */}
-          <div className="md:hidden flex items-center gap-2">
-            <a
-              href="tel:+918948451008"
-              className="w-11 h-11 flex items-center justify-center rounded-xl text-primary hover:bg-primary/5"
-              aria-label="Call us"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            </a>
+          <div className="md:hidden flex items-center gap-1 shrink-0">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="w-12 h-12 -mr-2 flex items-center justify-center text-text-light hover:text-text hover:bg-slate-50 transition-colors rounded-xl"
@@ -136,7 +127,7 @@ function NavigationContent({ pathname }: { pathname: string }) {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div id="mobile-navigation" className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-slate-100 bg-white animate-slide-down">
+        <div id="mobile-navigation" className="md:hidden fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto border-t border-slate-100 bg-white animate-slide-down">
           <div className="container-custom py-5 space-y-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;

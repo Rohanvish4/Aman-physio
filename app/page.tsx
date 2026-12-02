@@ -145,42 +145,42 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="care-hero pt-8 pb-10 sm:pt-12 sm:pb-14 lg:py-20 overflow-hidden">
+      <section className="care-hero pt-5 pb-7 sm:pt-10 sm:pb-12 lg:py-20 overflow-hidden">
         <div className="container-custom">
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-5 sm:gap-8 lg:gap-16">
             {/* Text Content */}
             <div className="flex-1 text-left max-w-xl mx-auto lg:mx-0 w-full">
-              <div className="inline-flex items-center gap-2 bg-primary/8 text-primary px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 tracking-wide uppercase">
+              <div className="inline-flex items-center gap-1.5 text-teal-800 text-xs font-semibold mb-3 tracking-wide">
                 <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
-                Home Physiotherapy · Gorakhpur
+                Home visits in Gorakhpur
               </div>
-              <h1 className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] font-bold mb-4 leading-[1.08] text-text tracking-tight text-balance">
+              <h1 className="care-hero-title font-bold mb-3 text-text tracking-tight">
                 Physiotherapy at home{' '}
                 <span className="text-primary">in Gorakhpur</span>
               </h1>
-              <p className="text-[15px] sm:text-lg text-text-light mb-6 sm:mb-8 leading-relaxed">
-                Dr. Aman Mishra (BPT) provides assessment-led physiotherapy and rehabilitation at your home in Gorakhpur.
+              <p className="text-[15px] sm:text-lg text-text-light mb-3 sm:mb-5 leading-relaxed">
+                Personalised home physiotherapy and rehabilitation with Dr. Aman Mishra (BPT).
               </p>
 
-              <p lang="hi" className="mb-4 text-base font-medium text-text">गोरखपुर में फिजियोथेरेपी, आपके घर पर।</p>
-              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
-                <a href={`tel:${PHONE}`} className="btn-primary px-4 py-3.5 text-base">
+              <p lang="hi" className="mb-4 text-sm sm:text-base font-medium text-text">गोरखपुर में फिजियोथेरेपी, आपके घर पर।</p>
+              <div className="grid grid-cols-[1fr_1.35fr] gap-2 sm:gap-3">
+                <a href={`tel:${PHONE}`} className="btn-secondary !px-2 sm:!px-4 text-sm">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                   Call Now
                 </a>
-                <a href={WA_BOOKING} target="_blank" rel="noopener noreferrer" className="btn-secondary px-4 py-3.5 text-base border-slate-200">
-                  <svg className="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                <a href={WA_BOOKING} target="_blank" rel="noopener noreferrer" className="btn-whatsapp !px-2 sm:!px-4 text-sm">
+                  <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                   </svg>
                   WhatsApp
                 </a>
               </div>
 
-              <p className="mt-3 text-sm text-text-light">Call to discuss your requirements, home visit availability and consultation charges.</p>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-text-light">
-                {['Home visits across Gorakhpur', 'BPT certified', '500+ patients treated'].map((t) => (
+              <p className="mt-3 text-sm text-text-light">Discuss availability and consultation charges by phone.</p>
+              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-xs sm:text-sm text-text-light">
+                {['BPT qualified', '500+ patients treated'].map((t) => (
                   <span key={t} className="flex items-center gap-1.5">
                     <svg className="w-4 h-4 text-primary shrink-0" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -193,7 +193,7 @@ export default function Home() {
 
             {/* Hero Image */}
             <div className="flex-1 w-full max-w-sm sm:max-w-md mx-auto lg:mx-0">
-              <div className="relative aspect-[5/4] sm:aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-slate-100 shadow-lg ring-1 ring-slate-200">
+              <div className="relative aspect-[16/10] sm:aspect-[4/5] rounded-2xl sm:rounded-[1.75rem] overflow-hidden bg-slate-100 shadow-lg ring-1 ring-slate-200">
                 <Image
                   src="/images/hero_physio_home_session_1775396700263.png"
                   alt="Physiotherapist providing home treatment in Gorakhpur"
@@ -203,8 +203,8 @@ export default function Home() {
                   priority
                 />
                 {/* Floating badge */}
-                <div className="absolute bottom-5 left-5 right-5">
-                  <div className="bg-white/95 backdrop-blur-sm rounded-xl px-4 py-3 shadow-lg flex items-center gap-3">
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5">
+                  <div className="bg-white/95 backdrop-blur-sm rounded-xl px-3 py-2 shadow-sm flex items-center gap-2">
                     <div className="w-9 h-9 bg-primary/10 rounded-lg flex items-center justify-center shrink-0">
                       <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
