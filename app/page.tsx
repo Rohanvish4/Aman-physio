@@ -67,6 +67,7 @@ const features = [
 const services = [
   {
     title: 'Neurological Rehabilitation',
+    href: '/services/stroke-rehabilitation',
     desc: 'Structured recovery for stroke, spinal cord injuries, and Parkinson\'s disease patients.',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -76,6 +77,7 @@ const services = [
   },
   {
     title: 'Post-Surgical Recovery',
+    href: '/services/home-visit-physiotherapy',
     desc: 'Guided rehab after joint replacement, ligament repair, and other surgeries.',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -85,6 +87,7 @@ const services = [
   },
   {
     title: 'Cupping & Dry Needle Therapy',
+    href: '/services/cupping-therapy',
     desc: 'Advanced pain relief using cupping and dry needle techniques.',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -94,6 +97,7 @@ const services = [
   },
   {
     title: 'Pediatrics Physiotherapy',
+    href: '/services/pediatric-physiotherapy',
     desc: 'Specialized care to boost child mobility, strength, and overall well-being.',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
@@ -293,13 +297,14 @@ export default function Home() {
 
             {/* Service list */}
             {services.map((s, i) => (
-              <div key={i} className="flex items-start gap-4 p-5 bg-white rounded-xl border border-slate-100 hover:border-primary/20 hover:shadow-sm transition-all duration-200">
+              <Link key={i} href={s.href} className="flex items-start gap-4 p-5 bg-white rounded-xl border border-slate-200 hover:border-primary/40 transition-colors">
                 <div className="icon-box shrink-0">{s.icon}</div>
                 <div>
                   <h4 className="text-sm font-semibold text-text mb-1">{s.title}</h4>
                   <p className="text-sm text-text-light leading-relaxed">{s.desc}</p>
+                  <span className="inline-block mt-2 text-sm font-semibold text-primary">Learn more <span aria-hidden="true">→</span></span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -371,7 +376,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-center text-sm text-text-light mt-5">
-            Don&apos;t see your area? <a href="tel:+918948451008" className="text-primary font-medium hover:underline">Call us</a> — we likely cover it.
+            Check <Link href="/gorakhpur" className="text-primary font-semibold underline underline-offset-2">home visit service areas</Link> or <a href="tel:+918948451008" className="text-primary font-medium hover:underline">call us</a> to confirm availability.
           </p>
         </div>
       </section>

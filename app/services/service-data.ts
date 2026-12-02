@@ -14,11 +14,15 @@ export type PhysiotherapyService = {
   benefits: string[];
   process: string[];
   faqs: ServiceFaq[];
+  preparation: string;
+  relatedSlugs: string[];
 };
 
 export const physiotherapyServices: PhysiotherapyService[] = [
   {
     slug: "back-spine-pain",
+    preparation: "Keep any relevant medical reports available and note the movements or daily activities that aggravate your symptoms.",
+    relatedSlugs: ["neck-shoulder-pain","manual-therapy","home-visit-physiotherapy"],
     name: "Back & Spine Pain",
     shortName: "Back & Spine",
     title: "Back & Spine Pain Physiotherapy at Home in Gorakhpur",
@@ -34,6 +38,8 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "neck-shoulder-pain",
+    preparation: "Note when your discomfort began and which everyday shoulder or neck movements are difficult. Keep relevant reports available.",
+    relatedSlugs: ["back-spine-pain","manual-therapy","home-visit-physiotherapy"],
     name: "Neck & Shoulder Pain",
     shortName: "Neck & Shoulder",
     title: "Neck & Shoulder Pain Physiotherapy at Home in Gorakhpur",
@@ -49,6 +55,8 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "stroke-rehabilitation",
+    preparation: "Have discharge instructions and rehabilitation notes available. A family member or caregiver can join the discussion about mobility and daily support.",
+    relatedSlugs: ["home-visit-physiotherapy","pediatric-physiotherapy"],
     name: "Stroke Rehabilitation",
     shortName: "Stroke Rehab",
     title: "Stroke Rehabilitation at Home in Gorakhpur",
@@ -64,6 +72,8 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "manual-therapy",
+    preparation: "Tell the physiotherapist about recent injuries, surgery and any movements that feel uncomfortable before hands-on assessment.",
+    relatedSlugs: ["back-spine-pain","neck-shoulder-pain","home-visit-physiotherapy"],
     name: "Manual Therapy",
     shortName: "Manual Therapy",
     title: "Manual Therapy at Home in Gorakhpur",
@@ -79,6 +89,8 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "electrotherapy",
+    preparation: "Tell the physiotherapist about implanted devices, relevant medical conditions and current treatment before discussing whether a modality is appropriate.",
+    relatedSlugs: ["back-spine-pain","neck-shoulder-pain","home-visit-physiotherapy"],
     name: "Electrotherapy",
     shortName: "Electrotherapy",
     title: "Electrotherapy at Home in Gorakhpur",
@@ -94,21 +106,25 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "home-visit-physiotherapy",
+    preparation: "Choose a safe space for assessment and have relevant medical reports and your goals for everyday activities available.",
+    relatedSlugs: ["back-spine-pain","stroke-rehabilitation","pediatric-physiotherapy"],
     name: "Home Visit Physiotherapy",
     shortName: "Home Visit",
-    title: "Physiotherapy at Home in Gorakhpur",
+    title: "Home Physiotherapy Visits: Assessment & Follow-up in Gorakhpur",
     metaDescription: "Book physiotherapy at home across Gorakhpur with a personalised assessment, exercise plan and follow-up by Dr. Aman Mishra.",
     intro: "Home visit physiotherapy brings a structured assessment and suitable treatment to your home, avoiding unnecessary travel during recovery.",
     conditions: ["Back and neck pain", "Post-surgical recovery", "Joint pain", "Stroke rehabilitation", "Balance difficulty", "Sports and muscle injury"],
     benefits: ["Treatment in a familiar environment", "No travel or waiting-room visits", "Individual attention", "Family participation in the plan"],
     process: ["Share the condition and preferred location.", "Attend an initial home assessment.", "Receive a personalised treatment plan.", "Schedule follow-ups based on progress and need."],
     faqs: [
-      { question: "Which areas are covered?", answer: "Home visits are available across Gorakhpur and nearby areas. Availability should be confirmed while booking." },
+      { question: "Which areas are covered?", answer: "Home visits are available in Gorakhpur. Please call to confirm your locality and availability." },
       { question: "What happens during the first visit?", answer: "The physiotherapist discusses medical history, assesses relevant movement and function, and explains a suitable treatment and follow-up plan." },
     ],
   },
   {
     slug: "cupping-therapy",
+    preparation: "Discuss skin concerns, medications and medical history before deciding whether cupping is appropriate.",
+    relatedSlugs: ["manual-therapy","dry-needle-therapy"],
     name: "Cupping Therapy",
     shortName: "Cupping",
     title: "Cupping Therapy at Home in Gorakhpur",
@@ -124,10 +140,12 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "dry-needle-therapy",
-    name: "Advanced Dry Needle Therapy",
+    preparation: "Discuss medications, previous reactions to needling and relevant medical history before deciding whether dry needling is appropriate.",
+    relatedSlugs: ["manual-therapy","cupping-therapy"],
+    name: "Dry Needling Therapy",
     shortName: "Dry Needling",
     title: "Dry Needling Therapy at Home in Gorakhpur",
-    metaDescription: "Advanced dry needle therapy at home in Gorakhpur for suitable musculoskeletal pain and muscle dysfunction.",
+    metaDescription: "Dry needling therapy at home in Gorakhpur for suitable musculoskeletal pain and muscle dysfunction.",
     intro: "Dry needling may be used for selected musculoskeletal conditions to target trigger points or muscle dysfunction as part of an overall rehabilitation plan.",
     conditions: ["Trigger point pain", "Myofascial pain", "Muscle spasm", "Restricted movement", "Sports-related muscle pain"],
     benefits: ["May reduce trigger-point sensitivity", "Can support muscle relaxation", "May improve exercise tolerance", "Targets suitable musculoskeletal dysfunction"],
@@ -139,6 +157,8 @@ export const physiotherapyServices: PhysiotherapyService[] = [
   },
   {
     slug: "pediatric-physiotherapy",
+    preparation: "Have relevant developmental or medical reports available and arrange for a parent or caregiver to participate.",
+    relatedSlugs: ["home-visit-physiotherapy","stroke-rehabilitation"],
     name: "Pediatric Physiotherapy",
     shortName: "Pediatric",
     title: "Pediatric Physiotherapy at Home in Gorakhpur",

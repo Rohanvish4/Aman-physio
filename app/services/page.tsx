@@ -119,7 +119,7 @@ const steps = [
   { num: '3', title: 'Treatment Plan', desc: 'Receive a customized therapy program based on your specific condition.' },
   { num: '4', title: 'Regular Sessions', desc: 'Scheduled home visits with hands-on treatment and guided exercises.' },
   { num: '5', title: 'Progress Tracking', desc: 'Periodic reassessments to adjust your plan and measure improvement.' },
-  { num: '6', title: 'Full Recovery', desc: 'Achieve your recovery goals with guidance on maintaining long-term health.' },
+  { num: '6', title: 'Ongoing Guidance', desc: 'Discuss progress and receive guidance on maintaining function and long-term health.' },
 ];
 
 export default function Services() {
@@ -176,7 +176,7 @@ export default function Services() {
           </div>
 
           <div className="mt-10 text-center">
-            <Link href="/booking" className="btn-primary px-8 py-3.5">
+            <Link href="/#appointment" className="btn-primary px-8 py-3.5">
               Book Any Service
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
@@ -226,8 +226,8 @@ export default function Services() {
             Choose the service that fits your needs and book a home visit in Gorakhpur today.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/booking" className="px-7 py-3.5 bg-white text-primary font-semibold rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center justify-center shadow-sm text-sm">
-              Book Appointment
+            <Link href="/#appointment" className="px-7 py-3.5 bg-white text-primary font-semibold rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center justify-center shadow-sm text-sm">
+              Book a free phone consultation
             </Link>
             <a href="tel:+918948451008" className="btn-ghost">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
