@@ -117,11 +117,15 @@ const faqs = [
   },
   {
     q: 'How many sessions are needed for back pain?',
-    a: 'Most acute back pain improves in 6–12 sessions. Chronic conditions may need 15–20 sessions. Dr. Aman creates a personalised plan after an initial home assessment.',
+    a: 'The number of sessions depends on your assessment, symptoms and recovery goals. Your physiotherapist can discuss a suitable plan after the initial assessment.',
   },
   {
     q: 'Does home physiotherapy help stroke patients?',
-    a: 'Yes — our neuro-rehabilitation programme covers motor recovery, balance training, and functional independence, all at the patient\'s home. Early and regular sessions produce the best results.',
+    a: 'Yes — our neuro-rehabilitation programme covers motor recovery, balance training, and functional independence, all at the patient\'s home. The approach and expected progress depend on the individual assessment.',
+  },
+  {
+    q: 'How much does a home visit cost?',
+    a: 'Please call to discuss consultation charges and availability before confirming an appointment.',
   },
   {
     q: 'What conditions does Urmila PhysioCare treat?',
@@ -135,55 +139,22 @@ const areas = [
   'Medical College Road', 'Gorakhnath', 'Padrauna Road', 'Jungle Dhusar',
 ];
 
-const testimonials = [
-  {
-    name: 'Ramesh Gupta',
-    location: 'Gorakhpur',
-    text: 'After my knee surgery, Dr. Aman visited daily and helped me walk again within weeks. The home visit service made recovery so much easier.',
-    rating: 5,
-  },
-  {
-    name: 'Sunita Sharma',
-    location: 'Gorakhpur',
-    text: 'My mother had a stroke and Dr. Aman\'s neuro-rehabilitation sessions at home have been life-changing. Very professional and caring.',
-    rating: 5,
-  },
-  {
-    name: 'Anil Verma',
-    location: 'Gorakhpur',
-    text: 'Suffering from chronic back pain for 2 years. After just 10 sessions of manual therapy, my pain reduced significantly. Highly recommended.',
-    rating: 5,
-  },
-];
-
-function StarRating({ count }: { count: number }) {
-  return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: count }).map((_, i) => (
-        <svg key={i} className="w-4 h-4 text-amber-400 fill-current" viewBox="0 0 20 20">
-          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <main className="min-h-screen flex flex-col">
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-white pt-9 pb-14 sm:pt-14 sm:pb-20 md:pt-20 md:pb-28 overflow-hidden">
+      <section className="care-hero pt-8 pb-10 sm:pt-12 sm:pb-14 lg:py-20 overflow-hidden">
         <div className="container-custom">
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
             {/* Text Content */}
-            <div className="flex-1 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
+            <div className="flex-1 text-left max-w-xl mx-auto lg:mx-0 w-full">
               <div className="inline-flex items-center gap-2 bg-primary/8 text-primary px-3.5 py-1.5 rounded-full text-xs font-semibold mb-5 tracking-wide uppercase">
                 <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
                 Home Physiotherapy · Gorakhpur
               </div>
-              <h1 className="text-[2.15rem] sm:text-[2.4rem] md:text-5xl lg:text-[3.2rem] font-bold mb-4 sm:mb-5 leading-[1.12] text-text tracking-tight text-balance">
+              <h1 className="text-[2.25rem] sm:text-5xl lg:text-[3.5rem] font-bold mb-4 leading-[1.08] text-text tracking-tight text-balance">
                 Physiotherapy at home{' '}
                 <span className="text-primary">in Gorakhpur</span>
               </h1>
@@ -192,23 +163,23 @@ export default function Home() {
               </p>
 
               <p lang="hi" className="mb-4 text-base font-medium text-text">गोरखपुर में फिजियोथेरेपी, आपके घर पर।</p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <a href={`tel:${PHONE}`} className="btn-primary px-7 py-3.5 text-base">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
+                <a href={`tel:${PHONE}`} className="btn-primary px-4 py-3.5 text-base">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                   Call Now
                 </a>
-                <a href={WA_BOOKING} target="_blank" rel="noopener noreferrer" className="btn-secondary px-7 py-3.5 text-base border-slate-200">
+                <a href={WA_BOOKING} target="_blank" rel="noopener noreferrer" className="btn-secondary px-4 py-3.5 text-base border-slate-200">
                   <svg className="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                   </svg>
-                  Book via WhatsApp
+                  WhatsApp
                 </a>
               </div>
 
               <p className="mt-3 text-sm text-text-light">Call to discuss your requirements, home visit availability and consultation charges.</p>
-              <div className="mt-7 sm:mt-9 grid grid-cols-1 gap-2 text-left max-w-xs mx-auto sm:flex sm:max-w-none sm:flex-wrap sm:justify-center lg:justify-start sm:text-sm sm:gap-5 text-text-light">
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-text-light">
                 {['Home visits across Gorakhpur', 'BPT certified', '500+ patients treated'].map((t) => (
                   <span key={t} className="flex items-center gap-1.5">
                     <svg className="w-4 h-4 text-primary shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -222,7 +193,7 @@ export default function Home() {
 
             {/* Hero Image */}
             <div className="flex-1 w-full max-w-sm sm:max-w-md mx-auto lg:mx-0">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 shadow-xl">
+              <div className="relative aspect-[5/4] sm:aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-slate-100 shadow-lg ring-1 ring-slate-200">
                 <Image
                   src="/images/hero_physio_home_session_1775396700263.png"
                   alt="Physiotherapist providing home treatment in Gorakhpur"
@@ -242,7 +213,7 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-text">Serving Gorakhpur</p>
-                      <p className="text-xs text-text-light">Home visits across all areas</p>
+                      <p className="text-xs text-text-light">Call to confirm your locality</p>
                     </div>
                   </div>
                 </div>
@@ -254,12 +225,12 @@ export default function Home() {
 
       {/* Stats Strip */}
       <section className="bg-primary">
-        <div className="container-custom py-10">
+        <div className="container-custom py-6 sm:py-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, i) => (
               <div key={i} className="text-center">
                 <p className="text-2xl md:text-3xl font-bold text-white">{stat.value}</p>
-                <p className="text-sm text-white/70 mt-1">{stat.label}</p>
+                <p className="text-sm text-white/90 mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -267,12 +238,12 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-20 bg-white">
+      <section className="care-section bg-white">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="badge badge-primary mb-3">Why Us</p>
             <h2 className="section-title mb-4">Why patients choose Urmila PhysioCare</h2>
-            <p className="section-subtitle">Combining clinical expertise with the convenience of home care for faster recovery.</p>
+            <p className="section-subtitle">Assessment-led care and rehabilitation in the comfort of your home.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -289,46 +260,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Homepage Booking */}
-      <section id="appointment" className="py-20 bg-slate-50 border-y border-slate-100 scroll-mt-20">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            <div className="lg:pt-4">
-              <p className="badge badge-primary mb-3">Schedule Your Appointment</p>
-              <h2 className="section-title mb-4">Start your recovery from home</h2>
-              <p className="section-subtitle mb-8">
-                Share a few details and Dr. Aman&apos;s team will call you within 2 hours to understand your needs and confirm a convenient home visit.
-              </p>
-              <div className="space-y-4">
-                {[
-                  ['1', 'Tell us about your condition', 'Choose the service that best matches your needs.'],
-                  ['2', 'Get a personalised call', "We'll contact you to discuss your recovery plan."],
-                  ['3', 'Receive care at home', 'A certified physiotherapist visits you in Gorakhpur.'],
-                ].map(([number, title, description]) => (
-                  <div key={number} className="flex items-start gap-4">
-                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shrink-0">
-                      {number}
-                    </span>
-                    <div>
-                      <h3 className="font-semibold text-text">{title}</h3>
-                      <p className="text-sm text-text-light mt-0.5">{description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <HomeBookingForm />
-          </div>
-        </div>
-      </section>
-
       {/* Services Section */}
-      <section className="py-20 bg-slate-50 border-y border-slate-100">
+      <section className="care-section bg-white">
         <div className="container-custom">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
             <div>
               <p className="badge badge-primary mb-3">Our Services</p>
-              <h2 className="section-title mb-2">Comprehensive care for all conditions</h2>
+              <h2 className="section-title mb-2">Find care for your needs</h2>
               <p className="section-subtitle max-w-lg">All treatments available as home visits across Gorakhpur.</p>
             </div>
             <Link
@@ -379,31 +317,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 bg-white">
+      {/* Homepage Booking */}
+      <section id="appointment" className="care-section bg-slate-50 border-y border-slate-100 scroll-mt-20">
         <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="badge badge-primary mb-3">Patient Stories</p>
-            <h2 className="section-title mb-4">What our patients say</h2>
-            <p className="section-subtitle">Trusted by families across Gorakhpur for expert home physiotherapy.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {testimonials.map((t, i) => (
-              <div key={i} className="card flex flex-col gap-4">
-                <StarRating count={t.rating} />
-                <p className="text-sm text-text-light leading-relaxed flex-1">&ldquo;{t.text}&rdquo;</p>
-                <div className="flex items-center gap-3 pt-2 border-t border-slate-100">
-                  <div className="w-9 h-9 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-sm shrink-0">
-                    {t.name[0]}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <div className="lg:pt-4">
+              <p className="badge badge-primary mb-3">Schedule Your Appointment</p>
+              <h2 className="section-title mb-4">Start your recovery from home</h2>
+              <p className="section-subtitle mb-8">
+                Share a few details to request a callback during working hours. We will discuss your needs, availability and charges before confirming a visit.
+              </p>
+              <div className="space-y-4">
+                {[
+                  ['1', 'Tell us about your condition', 'Choose the service that best matches your needs.'],
+                  ['2', 'Get a personalised call', "We'll contact you to discuss your recovery plan."],
+                  ['3', 'Receive care at home', 'A certified physiotherapist visits you in Gorakhpur.'],
+                ].map(([number, title, description]) => (
+                  <div key={number} className="flex items-start gap-4">
+                    <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm shrink-0">
+                      {number}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold text-text">{title}</h3>
+                      <p className="text-sm text-text-light mt-0.5">{description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-semibold text-text">{t.name}</p>
-                    <p className="text-xs text-text-light">{t.location}</p>
-                  </div>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+            <HomeBookingForm />
+          </div>
+        </div>
+      </section>
+
+      {/* Clinician profile */}
+      <section className="care-section bg-slate-50 border-y border-slate-100">
+        <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] items-center max-w-5xl">
+          <div className="relative aspect-[5/4] sm:aspect-[4/3] rounded-[1.75rem] overflow-hidden bg-white ring-1 ring-slate-200">
+            <Image src="/images/Aman_mishra_photo.jpeg" alt="Dr. Aman Mishra" fill sizes="(max-width: 1024px) 90vw, 35vw" className="object-contain" />
+          </div>
+          <div>
+            <p className="badge-primary mb-3">Meet your physiotherapist</p>
+            <h2 className="section-title mb-3">Dr. Aman Mishra (BPT)</h2>
+            <p className="section-subtitle mb-5">Home physiotherapy in Gorakhpur, with a personalised approach to assessment, mobility and rehabilitation.</p>
+            <Link href="/about" className="btn-secondary">About your physiotherapist</Link>
           </div>
         </div>
       </section>
@@ -414,7 +371,7 @@ export default function Home() {
           <div className="text-center max-w-2xl mx-auto mb-8">
             <p className="badge badge-primary mb-3">Service Areas</p>
             <h2 className="section-title mb-3">Home physiotherapy across all of Gorakhpur</h2>
-            <p className="section-subtitle">Dr. Aman Mishra visits your home in every locality across Gorakhpur city.</p>
+            <p className="section-subtitle">Home visits are available in Gorakhpur. Please call to confirm your locality and appointment availability.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 max-w-2xl mx-auto">
             {areas.map((area) => (
@@ -430,7 +387,7 @@ export default function Home() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 bg-white">
+      <section className="care-section bg-white">
         <div className="container-custom">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="badge badge-primary mb-3">FAQs</p>
@@ -440,7 +397,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto divide-y divide-slate-100">
             {faqs.map((faq, i) => (
               <details key={i} className="group py-5 cursor-pointer">
-                <summary className="flex items-center justify-between gap-4 text-sm font-semibold text-text list-none">
+                <summary className="flex items-center justify-between gap-4 min-h-11 text-base font-semibold text-text list-none">
                   {faq.q}
                   <svg className="w-4 h-4 text-primary shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -461,7 +418,7 @@ export default function Home() {
               Ready to start your recovery?
             </h2>
             <p className="text-base text-white/75 mb-8 leading-relaxed">
-              Book a home consultation in Gorakhpur today. We respond within 2 hours to confirm your appointment.
+              Call or request a callback to discuss a home consultation in Gorakhpur.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-3">
               <Link

@@ -100,8 +100,8 @@ export default function Booking() {
                   </svg>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-emerald-800">Prefer instant booking?</p>
-                  <p className="text-xs text-emerald-700 mt-0.5">Tap to open WhatsApp — we respond fastest there.</p>
+                  <p className="text-sm font-semibold text-emerald-800">Prefer to chat first?</p>
+                  <p className="text-xs text-emerald-700 mt-0.5">Open WhatsApp to discuss your home visit.</p>
                 </div>
                 <svg className="w-4 h-4 text-emerald-600 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
@@ -125,6 +125,7 @@ export default function Booking() {
                       placeholder="Your full name"
                       className="input-field"
                       autoComplete="name"
+                      maxLength={100}
                     />
                   </div>
 
@@ -143,7 +144,7 @@ export default function Booking() {
                         required
                         placeholder="10-digit mobile number"
                         className="input-field pl-12"
-                        autoComplete="tel"
+                        autoComplete="tel-national"
                         maxLength={10}
                         pattern="[0-9]{10}"
                         title="Enter a 10-digit Indian mobile number"
@@ -236,7 +237,7 @@ export default function Booking() {
                     <div>
                       <p className="text-sm font-semibold text-emerald-800">Request submitted successfully!</p>
                       <p className="text-sm text-emerald-700 mt-0.5">
-                        We&apos;ll call you within 2 hours to confirm your home visit in Gorakhpur.
+                        We&apos;ll contact you during working hours to discuss and confirm your home visit in Gorakhpur.
                       </p>
                     </div>
                   </div>
@@ -293,7 +294,7 @@ export default function Booking() {
                     </div>
                     <div>
                       <p className="font-semibold text-text leading-tight">WhatsApp</p>
-                      <p className="text-text-light text-xs mt-0.5">Fastest response</p>
+                      <p className="text-text-light text-xs mt-0.5">Discuss availability</p>
                     </div>
                   </a>
                 </div>
@@ -321,7 +322,7 @@ export default function Booking() {
                       </svg>
                     ),
                     label: 'Service Area',
-                    value: 'Gorakhpur & surrounding areas',
+                    value: 'Gorakhpur (call to confirm locality)',
                   },
                   {
                     icon: (
@@ -330,7 +331,7 @@ export default function Booking() {
                       </svg>
                     ),
                     label: 'Confirmation',
-                    value: 'We respond within 2 hours',
+                    value: 'Callback during working hours',
                   },
                   {
                     icon: (
@@ -339,7 +340,7 @@ export default function Booking() {
                       </svg>
                     ),
                     label: 'Pricing',
-                    value: 'Competitive rates, packages available',
+                    value: 'Discuss consultation charges by phone',
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">

@@ -135,7 +135,7 @@ export default function Services() {
             Our physiotherapy services
           </h1>
           <p className="text-lg text-text-light max-w-xl leading-relaxed">
-            9 specialist services, all available as home visits across Gorakhpur and surrounding areas.
+            9 physiotherapy services available as home visits in Gorakhpur. Call to confirm your locality and availability.
           </p>
         </div>
       </section>

@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 const PHONE = "+918948451008";
 const WHATSAPP =
   "https://wa.me/918948451008?text=" +
@@ -16,7 +14,7 @@ export default function MobileActions() {
         href={WHATSAPP}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-5 right-4 md:right-5 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-[0_8px_24px_rgba(16,185,129,0.35)] flex items-center justify-center transition-transform duration-200 hover:scale-105 active:scale-95"
+        className="hidden md:flex fixed bottom-5 right-5 z-40 w-14 h-14 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full shadow-lg items-center justify-center"
         aria-label="Book through WhatsApp"
       >
         <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -24,25 +22,20 @@ export default function MobileActions() {
         </svg>
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 md:hidden bg-white border-t border-slate-200 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.12)]">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 px-3 pt-2 md:hidden bg-white border-t border-slate-200 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(15,23,42,0.08)]">
         <a
           href={`tel:${PHONE}`}
-          className="flex items-center justify-center gap-2 min-h-16 bg-primary text-white text-sm font-semibold"
+          className="flex items-center justify-center gap-2 min-h-12 rounded-xl bg-teal-700 text-white text-sm font-semibold"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498A1 1 0 0119 7.72V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
           </svg>
           Call Now
         </a>
-        <Link
-          href="/booking"
-          className="flex items-center justify-center gap-2 min-h-16 bg-primary-dark text-white text-sm font-semibold"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2Z" />
-          </svg>
-          Book Appointment
-        </Link>
+        <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 min-h-12 rounded-xl border border-emerald-700 text-emerald-800 text-sm font-semibold">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M20 11.5a8 8 0 0 1-8.5 8L4 21l1.5-5A8 8 0 1 1 20 11.5Z"/><path strokeLinecap="round" d="M9 10h6m-6 4h4"/></svg>
+          WhatsApp
+        </a>
       </div>
     </>
   );

@@ -58,6 +58,8 @@ export default function HomeBookingForm() {
 
   return (
     <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+      <h3 className="text-xl font-bold text-text mb-1">Request a callback</h3>
+      <p className="text-sm text-text-light mb-5">We confirm your home visit by phone. Required fields are marked below.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="home-booking-name" className="block text-sm font-medium text-text mb-1.5">
@@ -71,6 +73,7 @@ export default function HomeBookingForm() {
             onChange={handleChange}
             placeholder="Your full name"
             autoComplete="name"
+            maxLength={100}
             required
             className="input-field"
           />
@@ -90,7 +93,7 @@ export default function HomeBookingForm() {
               value={formData.phone}
               onChange={handleChange}
               placeholder="10-digit mobile number"
-              autoComplete="tel"
+              autoComplete="tel-national"
               inputMode="numeric"
               maxLength={10}
               pattern="[0-9]{10}"
@@ -137,6 +140,7 @@ export default function HomeBookingForm() {
           onChange={handleChange}
           placeholder="Locality and nearby landmark in Gorakhpur"
           rows={2}
+          maxLength={500}
           className="input-field resize-none"
         />
       </div>
@@ -147,7 +151,7 @@ export default function HomeBookingForm() {
         disabled={status === 'submitting'}
         className="btn-primary w-full mt-5 py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {status === 'submitting' ? 'Sending request...' : 'Request an Appointment'}
+        {status === 'submitting' ? 'Sending request...' : 'Request a callback'}
       </button>
 
       {status === 'success' && (
