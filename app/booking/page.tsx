@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import Link from 'next/link';
@@ -30,6 +30,7 @@ export default function Booking() {
     message: '',
   });
   const [status, setStatus] = useState<FormStatus>('idle');
+  const submitting = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -39,6 +40,8 @@ export default function Booking() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus('submitting');
 
     try {
@@ -56,6 +59,8 @@ export default function Booking() {
       }
     } catch {
       setStatus('error');
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -108,7 +113,7 @@ export default function Booking() {
                 </svg>
               </a>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} aria-busy={status === 'submitting'} className="space-y-5">
                   <p className="mb-4 text-sm leading-relaxed text-text-light">Your details are used to handle your appointment enquiry. Please avoid sharing medical records or unnecessary sensitive information. You can also call us directly.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
@@ -187,8 +192,9 @@ export default function Booking() {
                     name="address"
                     value={formData.address}
                     onChange={handleChange}
-                    placeholder="Your full address in Gorakhpur, with a nearby landmark"
+                    placeholder="Locality and nearby landmark in Gorakhpur"
                     rows={3}
+                    maxLength={500}
                     className="input-field resize-none"
                   />
                 </div>
@@ -203,8 +209,9 @@ export default function Booking() {
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Any specific details about your condition or preferred timing"
+                    placeholder="Preferred timing or general enquiry details (no medical records)"
                     rows={3}
+                    maxLength={1000}
                     className="input-field resize-none"
                   />
                 </div>
@@ -230,7 +237,7 @@ export default function Booking() {
                 </div>
 
                 {status === 'success' && (
-                  <div className="flex items-start gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+                  <div role="status" aria-live="polite" className="flex items-start gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
                     <svg className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
@@ -244,15 +251,15 @@ export default function Booking() {
                 )}
 
                 {status === 'error' && (
-                  <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl">
+                  <div role="alert" className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl">
                     <svg className="w-5 h-5 text-red-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
                     </svg>
                     <div>
                       <p className="text-sm font-semibold text-red-800">Something went wrong</p>
                       <p className="text-sm text-red-700 mt-0.5">
-                        Please try again or{' '}
-                        <a href="tel:+918948451008" className="underline font-medium">call us directly</a>.
+                        We could not confirm your request. Please{' '}
+                        <a href="tel:+918948451008" className="underline font-medium">call us directly</a> before submitting again.
                       </p>
                     </div>
                   </div>

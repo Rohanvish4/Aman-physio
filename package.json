@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test app/lib/campaign-attribution.test.mjs"
+    "test": "node --experimental-strip-types --test app/lib/campaign-attribution.test.mjs app/lib/booking-validation.test.mjs"
   },
   "dependencies": {
     "next": "^16.2.0",

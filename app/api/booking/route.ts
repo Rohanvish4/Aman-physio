@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { readBookingRequest, submitBookingToWebhook } from '../../lib/booking-validation';
 import { normalizeEnquirySource, confirmedEnquiryEvent } from '../../lib/campaign-attribution';
 
 const bookingEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
@@ -46,6 +47,9 @@ async function sendBookingNotification({
     host,
     port,
     secure: process.env.SMTP_SECURE === 'true',
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 8000,
     auth: { user, pass: password },
   });
 
@@ -106,38 +110,15 @@ async function sendBookingNotification({
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
-    }
-    const { name, phone, address, condition, message } = body;
-    const enquirySource = normalizeEnquirySource(body.enquirySource);
-    const validText = (value: unknown, max: number): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
-    const validOptional = (value: unknown, max: number) => value === undefined || value === null || (typeof value === 'string' && value.length <= max);
-    if (!validText(name, 100) || typeof phone !== 'string' || !/^[0-9]{10}$/.test(phone) || !validText(condition, 100) || !validOptional(address, 500) || !validOptional(message, 1000)) {
-      return NextResponse.json(
-        { error: 'Name, phone, and condition are required.' },
-        { status: 400 }
-      );
-    }
+    const parsed = await readBookingRequest(request);
+    if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: parsed.status });
+    const { name, phone, address, condition, message, enquirySource: rawSource } = parsed.data;
+    const enquirySource = normalizeEnquirySource(rawSource);
 
     const scriptUrl = 'https://script.google.com/macros/s/AKfycbxmKKOqzGhRRdb9t4cg-wTDL7vxwMzSDOrrrhtfMPyWtHgMroSERZHCGLLRhNNGWFyDgw/exec';
     
-    // Post to Google Apps Script Webhook
-    const response = await fetch(scriptUrl, {
-      method: 'POST',
-      body: JSON.stringify({
-        name,
-        phone,
-        address,
-        condition,
-        message
-      })
-    });
-
-    const resultText = await response.text();
-    
-    if (response.ok && resultText.trim() === 'Success') {
+    const stored = await submitBookingToWebhook(scriptUrl, { name, phone, address, condition, message });
+    if (stored) {
         // Keep this event separate from booking records. Never include request or patient data.
         try {
           console.info(confirmedEnquiryEvent(enquirySource));
@@ -153,7 +134,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ success: true });
     } else {
         console.error('Booking storage did not confirm success.');
-        throw new Error('Google Sheets submission failed');
+        return NextResponse.json({ error: 'Unable to confirm your request. Please call us before retrying.' }, { status: 502 });
     }
   } catch {
     console.error('Booking form processing failed.');

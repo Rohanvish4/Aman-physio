@@ -12,6 +12,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 0.5rem;
   }
 
   body {
@@ -31,9 +32,10 @@
   }
 
   @media (max-width: 767px) {
+    html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
     body {
       padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
-      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+
     }
   }
 

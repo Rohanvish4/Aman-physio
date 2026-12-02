@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { campaignSourceFromQuery } from '../lib/campaign-attribution';
 
 const conditions = [
@@ -27,6 +27,7 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
     address: '',
   });
   const [status, setStatus] = useState<FormStatus>('idle');
+  const submitting = useRef(false);
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -36,6 +37,8 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus('submitting');
 
     try {
@@ -54,11 +57,13 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
       setStatus('success');
     } catch {
       setStatus('error');
+    } finally {
+      submitting.current = false;
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+    <form onSubmit={handleSubmit} aria-busy={status === 'submitting'} className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
       <h3 className="text-xl font-bold text-text mb-1">Book a free phone consultation</h3>
       <p className="text-sm text-text-light mb-5">Request a free initial call. Home visit charges and availability are confirmed separately by phone.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -164,7 +169,7 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
       )}
       {status === 'error' && (
         <p role="alert" aria-live="assertive" className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800">
-          We couldn&apos;t submit your request. Please call us at +91 89484 51008.
+          We couldn&apos;t confirm your request. Please call us at +91 89484 51008 before submitting again.
         </p>
       )}
     </form>
