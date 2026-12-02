@@ -60,18 +60,12 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
+  "@id": "https://urmilaphysiocare.com/#business",
   name: "Urmila PhysioCare",
-  alternateName: ["PhysiCare Gorakhpur", "Urmila Physicare", "Home Physiotherapy Gorakhpur"],
   description: "Professional home physiotherapy services in Gorakhpur, Uttar Pradesh by Dr. Aman Mishra (BPT). Expert treatment for back pain, stroke rehabilitation, post-surgical recovery, and more.",
   url: "https://urmilaphysiocare.com",
   telephone: "+918948451008",
   email: "urmilaphysiocare@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Gorakhpur",
-    addressRegion: "Uttar Pradesh",
-    addressCountry: "IN",
-  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -114,22 +108,18 @@ const jsonLd = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Electrotherapy", description: "TENS, ultrasound, and IFT therapy for pain management in Gorakhpur." } },
     ],
   },
-  sameAs: [],
 };
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://urmilaphysiocare.com/about#physiotherapist",
   name: "Dr. Aman Mishra",
   jobTitle: "Physiotherapist",
   description: "BPT physiotherapist providing home-based orthopedic, neurological and pediatric rehabilitation in Gorakhpur.",
   url: "https://urmilaphysiocare.com/about",
   image: "https://urmilaphysiocare.com/images/Aman_mishra_photo.jpeg",
-  worksFor: {
-    "@type": "MedicalBusiness",
-    name: "Urmila PhysioCare",
-    url: "https://urmilaphysiocare.com",
-  },
+  worksFor: { "@id": "https://urmilaphysiocare.com/#business" },
   knowsAbout: [
     "Physiotherapy",
     "Back pain treatment",
@@ -147,15 +137,11 @@ const personJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://urmilaphysiocare.com/#website",
   name: "Urmila PhysioCare",
-  alternateName: ["PhysiCare Gorakhpur", "Urmila Physicare"],
   url: "https://urmilaphysiocare.com",
   inLanguage: "en-IN",
-  publisher: {
-    "@type": "Organization",
-    name: "Urmila PhysioCare",
-    url: "https://urmilaphysiocare.com",
-  },
+  publisher: { "@id": "https://urmilaphysiocare.com/#business" },
 };
 
 export default function RootLayout({

@@ -44,20 +44,13 @@ export default function GorakhpurPage() {
     name: "Home Physiotherapy Service Areas in Gorakhpur",
     description: "Home physiotherapy services delivered across Gorakhpur by Dr. Aman Mishra.",
     url: "https://urmilaphysiocare.com/gorakhpur",
-    provider: {
-      "@type": "Person",
-      name: "Dr. Aman Mishra",
-      worksFor: {
-        "@type": "MedicalBusiness",
-        name: "Urmila PhysioCare",
-        telephone: "+918948451008",
-        url: "https://urmilaphysiocare.com",
-      },
+    isPartOf: { "@id": "https://urmilaphysiocare.com/#website" },
+    about: {
+      "@type": "Service",
+      name: "Home physiotherapy in Gorakhpur",
+      provider: { "@id": "https://urmilaphysiocare.com/#business" },
+      areaServed: areas.map((area) => ({ "@type": "Place", name: `${area}, Gorakhpur` })),
     },
-    areaServed: areas.map((area) => ({
-      "@type": "Place",
-      name: `${area}, Gorakhpur`,
-    })),
   };
 
   return (
@@ -105,7 +98,7 @@ export default function GorakhpurPage() {
       <section className="py-16 md:py-20 bg-slate-50 border-y border-slate-100">
         <div className="container-custom">
           <h2 className="section-title mb-3 text-center">Gorakhpur areas covered</h2>
-          <p className="text-text-light text-center mb-6">Call to confirm availability in your locality before arranging a home visit.</p>
+          <p className="text-text-light text-center mb-6">Home visits only, subject to availability in Gorakhpur. Please call to confirm your locality before arranging a visit.</p>
           <div className="flex flex-wrap justify-center gap-3">
             {areas.map((area) => (
               <span key={area} className="px-4 py-2 rounded-full border border-slate-200 bg-white text-sm text-text-light">{area}</span>
