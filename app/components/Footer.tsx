@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import brandLogo from "../../logo.jpeg";
 
 export default function Footer() {
   return (
@@ -11,11 +12,11 @@ export default function Footer() {
             <div className="flex items-center gap-2.5 mb-4">
               <div className="relative w-9 h-9 shrink-0">
                 <Image
-                  src="/images/urmila_physiocare_logo.jpeg"
+                  src={brandLogo}
                   alt="Urmila PhysioCare"
                   fill
                   sizes="36px"
-                  className="object-contain rounded-lg"
+                  className="object-contain rounded-lg bg-white"
                 />
               </div>
               <div className="leading-tight">

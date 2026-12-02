@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import brandLogo from "../../logo.jpeg";
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
@@ -54,7 +55,7 @@ function NavigationContent({ pathname }: { pathname: string }) {
           <Link href="/" className="flex items-center gap-2 min-w-0" aria-label="Urmila PhysioCare Home">
             <div className="relative w-9 h-9 shrink-0">
               <Image
-                src="/images/urmila_physiocare_logo.jpeg"
+                src={brandLogo}
                 alt="Urmila PhysioCare"
                 fill
                 sizes="36px"

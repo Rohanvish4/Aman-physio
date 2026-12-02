@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import brandLogo from "../logo.jpeg";
 import { Inter } from "next/font/google";
 import Analytics from "./components/Analytics";
 import MobileActions from "./components/MobileActions";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
   publisher: "Urmila PhysioCare",
   category: "Physiotherapy",
   applicationName: "Urmila PhysioCare",
+  icons: { icon: [{ url: brandLogo.src, type: "image/jpeg" }], apple: [{ url: brandLogo.src }] },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
@@ -33,15 +35,16 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/urmila_physiocare_logo.jpeg",
-        width: 400,
-        height: 400,
+        url: brandLogo.src,
+        width: brandLogo.width,
+        height: brandLogo.height,
         alt: "Urmila PhysioCare - Home Physiotherapy Gorakhpur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    images: [brandLogo.src],
     title: "Urmila PhysioCare | Physiotherapy at Home in Gorakhpur",
     description: "Expert home physiotherapy in Gorakhpur by Dr. Aman Mishra. PhysiCare Gorakhpur. Call +91 89484 51008.",
   },
@@ -74,7 +77,8 @@ const jsonLd = {
       closes: "20:00",
     },
   ],
-  image: "https://urmilaphysiocare.com/images/urmila_physiocare_logo.jpeg",
+  image: new URL(brandLogo.src, "https://urmilaphysiocare.com").href,
+  logo: new URL(brandLogo.src, "https://urmilaphysiocare.com").href,
   areaServed: [
     { "@type": "City", name: "Gorakhpur" },
     { "@type": "Place", name: "Rapti Nagar, Gorakhpur" },

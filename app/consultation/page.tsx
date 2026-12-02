@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import brandLogo from "../../logo.jpeg";
 import Link from "next/link";
 import HomeBookingForm from "../components/HomeBookingForm";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     description: "Home physiotherapy in Gorakhpur. Request an initial phone consultation.",
     url: "https://urmilaphysiocare.com/consultation",
     type: "website",
+    images: [{ url: brandLogo.src, width: brandLogo.width, height: brandLogo.height, alt: "Urmila PhysioCare" }],
   },
 };
 
@@ -24,7 +26,7 @@ export default function ConsultationPage() {
       <header className="border-b border-slate-200 bg-white">
         <div className="container-custom flex items-center justify-between gap-3 py-3">
           <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Urmila PhysioCare homepage">
-            <Image src="/images/urmila_physiocare_logo.jpeg" alt="" width={40} height={40} className="shrink-0 rounded-lg object-contain" />
+            <Image src={brandLogo} alt="" width={40} height={40} className="shrink-0 rounded-lg object-contain" />
             <div className="min-w-0">
               <p className="text-sm font-bold text-text">Urmila PhysioCare</p>
               <p className="text-xs text-text-light">Gorakhpur</p>
