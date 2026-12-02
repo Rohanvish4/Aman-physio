@@ -26,13 +26,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: service.title,
     description: service.metaDescription,
-    keywords: [
-      service.name,
-      `${service.name} Gorakhpur`,
-      `${service.name} at home Gorakhpur`,
-      "home physiotherapy Gorakhpur",
-      "Dr Aman Mishra",
-    ],
     alternates: { canonical: url },
     openGraph: {
       title: service.title,
@@ -65,22 +58,22 @@ export default async function ServicePage({ params }: PageProps) {
       name: service.name,
       description: service.intro,
     },
-    provider: {
-      "@type": "MedicalBusiness",
+    publisher: {
+      "@type": "Organization",
       name: "Urmila PhysioCare",
       telephone: "+918948451008",
       url: "https://urmilaphysiocare.com",
-      areaServed: {
-        "@type": "City",
-        name: "Gorakhpur",
-      },
+
     },
   };
+
+  const faqs = [...service.faqs, { question: "How do I arrange a home visit in Gorakhpur?", answer: "Request a free initial phone consultation. Home visit availability and charges are discussed privately by phone before booking." }];
+  const relatedServices = physiotherapyServices.filter((item) => service.relatedSlugs.includes(item.slug));
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: service.faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {
@@ -138,27 +131,28 @@ export default async function ServicePage({ params }: PageProps) {
             <span className="mx-2">/</span>
             <Link href="/services" className="hover:text-primary">Services</Link>
             <span className="mx-2">/</span>
-            <span className="text-text">{service.shortName}</span>
+            <span className="text-text" aria-current="page">{service.shortName}</span>
           </nav>
           <span className="badge badge-primary mb-4">Home Physiotherapy</span>
           <h1 className="text-3xl md:text-5xl font-bold text-text mb-4 tracking-tight max-w-4xl">
             {service.title}
           </h1>
-          <p className="text-lg text-text-light max-w-3xl leading-relaxed">
+          <p className="text-base md:text-lg text-text-light max-w-3xl leading-relaxed">
             {service.intro}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link href="/booking" className="btn-primary px-7 py-3.5">
-              Book a Home Visit
+            <Link href="/#appointment" className="btn-primary px-5 py-3.5">
+              Book a free phone consultation
             </Link>
             <a href="tel:+918948451008" className="btn-secondary px-7 py-3.5">
               Call +91 89484 51008
             </a>
           </div>
+          <p className="mt-3 text-sm text-text-light">Home visits in Gorakhpur only. Treatment charges are discussed by phone.</p>
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-white">
+      <section className="care-section bg-white">
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             <div className="lg:col-span-2">
@@ -190,7 +184,8 @@ export default async function ServicePage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-              <Link href="/booking" className="btn-primary w-full mt-6">Check Availability</Link>
+              <p className="text-sm text-text-light mt-4">These are potential treatment goals; results vary by individual assessment.</p>
+              <Link href="/#appointment" className="btn-primary w-full mt-6">Request a free call</Link>
             </aside>
           </div>
         </div>
@@ -215,16 +210,21 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-white">
+      <section className="care-section bg-white">
         <div className="container-custom max-w-3xl">
+          <div className="card mb-10">
+            <h2 className="text-xl font-bold text-text mb-3">Before your first home visit</h2>
+            <p className="text-text-light leading-relaxed">{service.preparation}</p>
+            <p className="text-sm text-text-light mt-3">Meet <Link href="/about" className="text-primary font-semibold underline">Dr. Aman Mishra (BPT)</Link> or check <Link href="/gorakhpur" className="text-primary font-semibold underline">Gorakhpur home visit coverage</Link>.</p>
+          </div>
           <div className="text-center mb-10">
             <span className="badge badge-primary mb-3">FAQs</span>
             <h2 className="section-title">Common questions</h2>
           </div>
           <div className="divide-y divide-slate-100">
-            {service.faqs.map((faq) => (
+            {faqs.map((faq) => (
               <details key={faq.question} className="group py-5">
-                <summary className="flex items-center justify-between gap-4 text-sm font-semibold text-text list-none cursor-pointer">
+                <summary className="flex items-center justify-between gap-4 min-h-11 text-base font-semibold text-text list-none cursor-pointer">
                   {faq.question}
                   <svg className="w-4 h-4 text-primary shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
@@ -237,7 +237,21 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 bg-primary">
+      <section className="care-section bg-slate-50 border-y border-slate-100">
+        <div className="container-custom">
+          <h2 className="section-title mb-5">Explore related services</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedServices.map((item) => (
+              <Link key={item.slug} href={`/services/${item.slug}`} className="card flex items-center justify-between gap-3 font-semibold text-text hover:border-primary/40">
+                {item.name}<span aria-hidden="true" className="text-primary">→</span>
+              </Link>
+            ))}
+          </div>
+          <Link href="/services" className="inline-flex mt-5 min-h-11 items-center font-semibold text-primary underline">View all physiotherapy services</Link>
+        </div>
+      </section>
+
+      <section className="care-section bg-primary">
         <div className="container-custom text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
             Need {service.name.toLowerCase()} at home?
@@ -246,8 +260,8 @@ export default async function ServicePage({ params }: PageProps) {
             Contact Urmila PhysioCare to discuss your condition and check a convenient home visit slot in Gorakhpur.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link href="/booking" className="px-7 py-3.5 bg-white text-primary font-semibold rounded-lg hover:bg-slate-50 transition-colors">
-              Book Appointment
+            <Link href="/#appointment" className="px-7 py-3.5 bg-white text-primary font-semibold rounded-lg hover:bg-slate-50 transition-colors">
+              Book a free phone consultation
             </Link>
             <a href="tel:+918948451008" className="btn-ghost">
               Call Now
