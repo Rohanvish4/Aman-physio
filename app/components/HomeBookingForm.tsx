@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { campaignSourceFromQuery } from '../lib/campaign-attribution';
 
 const conditions = [
   'Back Pain',
@@ -41,7 +42,7 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
       const response = await fetch('/api/booking', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, enquirySource: compact ? campaignSourceFromQuery(window.location.search) : 'website' }),
       });
 
       if (!response.ok) {
@@ -147,7 +148,7 @@ export default function HomeBookingForm({ compact = false }: { compact?: boolean
       </div>
       )}
 
-      <p className="mt-4 text-xs leading-relaxed text-text-light">By submitting, you request a call from Urmila PhysioCare. Your details are used to handle your appointment enquiry. Please do not include medical records or other unnecessary sensitive information.</p>
+      <p className="mt-4 text-xs leading-relaxed text-text-light">By submitting, you request a call from Urmila PhysioCare. Your details are used to handle your appointment enquiry. Please do not include medical records or other unnecessary sensitive information. We count confirmed enquiries by general campaign source for internal reporting, without sending your details to advertising platforms.</p>
       <button
         type="submit"
         disabled={status === 'submitting'}

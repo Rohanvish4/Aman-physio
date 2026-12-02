@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { normalizeEnquirySource, confirmedEnquiryEvent } from '../../lib/campaign-attribution';
 
 const bookingEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
 
@@ -110,6 +111,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
     }
     const { name, phone, address, condition, message } = body;
+    const enquirySource = normalizeEnquirySource(body.enquirySource);
     const validText = (value: unknown, max: number): value is string => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
     const validOptional = (value: unknown, max: number) => value === undefined || value === null || (typeof value === 'string' && value.length <= max);
     if (!validText(name, 100) || typeof phone !== 'string' || !/^[0-9]{10}$/.test(phone) || !validText(condition, 100) || !validOptional(address, 500) || !validOptional(message, 1000)) {
@@ -136,6 +138,12 @@ export async function POST(request: NextRequest) {
     const resultText = await response.text();
     
     if (response.ok && resultText.trim() === 'Success') {
+        // Keep this event separate from booking records. Never include request or patient data.
+        try {
+          console.info(confirmedEnquiryEvent(enquirySource));
+        } catch {
+          // Measurement must never cause an already-saved booking to fail.
+        }
         try {
           await sendBookingNotification({ name, phone, address, condition, message });
         } catch {
